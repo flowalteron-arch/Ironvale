@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111018">
+  <meta name="description" content="Ironvale SMP — build your legacy, protect your hearts, and shape the world together.">
+  <title>Ironvale SMP — Your story begins here</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101016;
+      --panel: #171720;
+      --panel-2: #1d1b29;
+      --line: rgba(220, 211, 255, .12);
+      --text: #f3f0fa;
+      --muted: #aaa5b7;
+      --soft: #d7c9ff;
+      --accent: #a98bfa;
+      --accent-2: #7656c8;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topline { height: 3px; background: linear-gradient(90deg, transparent, #8b6bdf 48%, #c6b5ff 60%, transparent); opacity: .9; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(16, 16, 22, .86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 800; letter-spacing: .2em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(196, 177, 255, .55); background: linear-gradient(145deg, #29223b, #17151e); clip-path: polygon(50% 0, 91% 17%, 83% 78%, 50% 100%, 17% 78%, 9% 17%); color: #e5dcff; font-family: Georgia, serif; font-size: 19px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #c1bdcb; font-size: 13px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .button-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 43px; padding: 0 17px; border-radius: 7px;
+      background: #cbbaff; color: #171321; font-size: 12px; font-weight: 800; letter-spacing: .06em;
+      border: 1px solid #d8cbff; transition: transform .2s ease, background .2s ease;
+    }
+    .nav-cta:hover, .button-primary:hover { transform: translateY(-2px); background: #ded4ff; }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 7px; color: var(--text); padding: 8px 10px; }
+
+    .hero { position: relative; min-height: 640px; display: flex; align-items: center; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
+    .hero-art { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: radial-gradient(ellipse at 72% 36%, rgba(117, 88, 180, .28), transparent 38%), linear-gradient(180deg, #1c1a29 0%, #171620 46%, #111117 100%); }
+    .hero-art:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,16,22,.98) 0%, rgba(16,16,22,.8) 38%, rgba(16,16,22,.12) 100%), linear-gradient(0deg, #101016 0%, transparent 36%); }
+    .moon { position: absolute; width: 180px; height: 180px; border-radius: 50%; right: 19%; top: 12%; background: radial-gradient(circle at 35% 30%, #eee9ff, #a99bd2 45%, rgba(130,110,175,.18) 70%); box-shadow: 0 0 75px rgba(184, 162, 255, .23); opacity: .76; }
+    .mountains { position: absolute; inset: auto 0 0; width: 100%; height: 82%; }
+    .hero-content { position: relative; padding: 100px 0 112px; max-width: 620px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #d6c8ff; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 24px; height: 1px; background: var(--accent); }
+    h1 { margin: 23px 0 17px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(54px, 8vw, 92px); line-height: .94; letter-spacing: -.055em; font-weight: 500; }
+    h1 span { display: block; color: #c8b6ff; font-style: italic; font-weight: 400; }
+    .hero-copy { color: #c1bdcb; max-width: 465px; font-size: 15px; line-height: 1.8; margin: 0 0 29px; }
+    .hero-actions { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
+    .button-secondary { min-height: 43px; padding: 0 17px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(226,219,255,.28); border-radius: 7px; color: #e8e2f5; font-size: 12px; font-weight: 700; letter-spacing: .04em; background: rgba(20,19,28,.36); transition: background .2s ease, border .2s ease; }
+    .button-secondary:hover { background: rgba(167,139,250,.12); border-color: rgba(226,219,255,.58); }
+    .hero-note { color: #918b9e; font-size: 11px; margin-top: 18px; }
+    .hero-note b { color: #c9baff; font-weight: 700; }
+
+    .quickbar { position: relative; margin-top: -1px; background: #15141d; border-bottom: 1px solid var(--line); }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .quick-item { padding: 24px 28px; border-left: 1px solid var(--line); display: flex; align-items: center; gap: 14px; }
+    .quick-item:last-child { border-right: 1px solid var(--line); }
+    .quick-icon { width: 38px; height: 38px; border: 1px solid rgba(183,157,255,.25); border-radius: 9px; display: grid; place-items: center; color: #d5c8ff; background: rgba(153,122,226,.08); font-size: 17px; }
+    .quick-label { color: #858092; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; }
+    .quick-value { font-size: 13px; font-weight: 700; margin-top: 3px; }
+
+    section { padding: 92px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
+    .section-kicker { color: #bca9f4; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(32px, 4vw, 48px); letter-spacing: -.035em; margin: 9px 0 0; }
+    .section-desc { color: var(--muted); font-size: 13px; max-width: 360px; line-height: 1.7; margin: 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .feature { min-height: 210px; padding: 23px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(35,32,48,.86), rgba(22,21,29,.9)); border-radius: 10px; position: relative; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+    .feature:hover { transform: translateY(-4px); border-color: rgba(187,164,255,.38); }
+    .feature:after { content: ""; position: absolute; width: 120px; height: 120px; right: -50px; bottom: -60px; border: 1px solid rgba(185,160,255,.11); border-radius: 50%; box-shadow: 0 0 0 16px rgba(185,160,255,.025), 0 0 0 33px rgba(185,160,255,.02); }
+    .feature-icon { color: #d3c3ff; font-size: 20px; margin-bottom: 27px; }
+    .feature h3 { font-family: Georgia, serif; font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+    .feature p { color: #a9a3b4; font-size: 12px; line-height: 1.7; margin: 0; max-width: 210px; }
+
+    .world-section { background: #15141d; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .world-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .world-panel { border: 1px solid var(--line); border-radius: 11px; background: #1b1925; overflow: hidden; }
+    .world-visual { min-height: 260px; position: relative; background: radial-gradient(ellipse at 68% 35%, rgba(143,112,209,.28), transparent 30%), linear-gradient(160deg, #29243a, #171720 72%); overflow: hidden; }
+    .world-visual svg { position: absolute; width: 100%; height: 100%; inset: 0; }
+    .visual-caption { position: absolute; left: 24px; bottom: 21px; z-index: 2; }
+    .visual-caption span { color: #c6b5f8; font-size: 9px; letter-spacing: .2em; font-weight: 800; }
+    .visual-caption strong { display: block; font-family: Georgia, serif; font-size: 28px; font-weight: 500; margin-top: 3px; }
+    .world-copy { padding: 25px; }
+    .world-copy h3 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 25px; font-weight: 500; }
+    .world-copy p { color: #aaa5b7; font-size: 12px; line-height: 1.8; margin: 0; }
+    .info-stack { display: grid; gap: 12px; }
+    .info-card { padding: 20px 21px; border: 1px solid var(--line); border-radius: 10px; background: #1b1925; display: flex; gap: 15px; align-items: flex-start; }
+    .info-symbol { width: 35px; height: 35px; border-radius: 8px; display: grid; place-items: center; color: #d5c8ff; background: rgba(169,139,250,.1); flex: none; }
+    .info-card h3 { font-size: 13px; margin: 0 0 4px; }
+    .info-card p { color: #a9a3b4; font-size: 11px; line-height: 1.65; margin: 0; }
+
+    .community { padding: 76px 0; }
+    .community-box { position: relative; overflow: hidden; border: 1px solid rgba(192,171,255,.24); border-radius: 13px; padding: 48px; background: radial-gradient(ellipse at 88% 10%, rgba(132,103,198,.25), transparent 40%), linear-gradient(120deg, #211d2d, #171620 72%); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .community-box:after { content: "IV"; position: absolute; right: 27%; top: -55px; color: rgba(215,201,255,.035); font-family: Georgia, serif; font-size: 210px; line-height: 1; pointer-events: none; }
+    .community-copy { position: relative; z-index: 1; max-width: 540px; }
+    .community-copy h2 { font-size: clamp(30px, 4vw, 43px); }
+    .community-copy p { color: #aaa5b7; font-size: 13px; line-height: 1.7; margin: 12px 0 0; }
+    .community-action { position: relative; z-index: 1; flex: none; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #827d8d; font-size: 10px; letter-spacing: .05em; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .footer-brand { color: #d7caff; font-weight: 800; letter-spacing: .16em; }
+
+    @media (max-width: 850px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .world-grid { grid-template-columns: 1fr; }
+      .quick-item { padding: 19px 16px; }
+      .community-box { padding: 35px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 66px; }
+      .brand { font-size: 12px; letter-spacing: .15em; }
+      .brand-mark { width: 34px; height: 34px; }
+      .menu-btn { display: inline-flex; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px; background: #15141d; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .hero { min-height: 610px; }
+      .hero-content { padding: 83px 0 100px; }
+      .moon { width: 125px; height: 125px; right: 8%; top: 12%; }
+      .hero-art:after { background: linear-gradient(90deg, rgba(16,16,22,.95), rgba(16,16,22,.55)), linear-gradient(0deg, #101016 0%, transparent 45%); }
+      .quick-grid { grid-template-columns: 1fr; }
+      .quick-item { border-left: 0; border-bottom: 1px solid var(--line); padding: 14px 4px; }
+      .quick-item:last-child { border-right: 0; border-bottom: 0; }
+      section { padding: 68px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 12px; }
+      .feature-grid { gap: 10px; }
+      .feature { min-height: 190px; padding: 17px; }
+      .feature h3 { font-size: 19px; }
+      .world-visual { min-height: 220px; }
+      .community { padding: 58px 0; }
+      .community-box { display: block; padding: 29px 24px; }
+      .community-action { margin-top: 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Ironvale home"><span class="brand-mark">I</span><span>IRONVALE <span style="color:#bba6f5">SMP</span></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">The world</a>
+        <a href="#features">Features</a>
+        <a href="#community">Community</a>
+      </nav>
+      <a class="nav-cta" href="#community">JOIN THE COMMUNITY <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-art" aria-hidden="true">
+        <div class="moon"></div>
+        <svg class="mountains" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#72628f"/><stop offset="1" stop-color="#282436"/></linearGradient>
+            <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#443b5a"/><stop offset="1" stop-color="#171720"/></linearGradient>
+            <linearGradient id="ridge3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#302b41"/><stop offset="1" stop-color="#111117"/></linearGradient>
+          </defs>
+          <path d="M0 410 170 250 265 330 420 135 585 315 710 190 865 365 1040 170 1200 330 1375 205 1600 390V760H0Z" fill="url(#ridge1)" opacity=".55"/>
+          <path d="m350 202 70-67 80 86-55-20-25 29-25-23-25 17zM972 237l68-67 77 78-49-17-23 24-28-20-19 13z" fill="#d7d0e8" opacity=".48"/>
+          <path d="M0 510 180 385 330 470 520 300 700 490 885 335 1070 490 1240 340 1410 465 1600 350V760H0Z" fill="url(#ridge2)"/>
+          <path d="M0 600 200 480 375 590 560 440 760 600 950 455 1120 570 1320 430 1600 600V760H0Z" fill="url(#ridge3)"/>
+          <g fill="#171620" opacity=".9"><path d="M110 760V570l33-52 33 52v190zM145 610l-48 31 16-48 32-30 31 30 18 48zM1280 760V550l42-68 42 68v210zM1320 595l-55 33 20-53 35-38 35 38 20 53zM1450 760V615l28-46 28 46v145z"/></g>
+          <path d="M0 690Q250 625 480 695T920 675T1320 680T1600 640V760H0Z" fill="#101016"/>
+        </svg>
+      </div>
+      <div class="wrap hero-content">
+        <div class="eyebrow">A new world awaits · Season 01</div>
+        <h1>YOUR STORY<br><span>begins here.</span></h1>
+        <p class="hero-copy">Build your legacy. Protect your hearts. Make allies, settle rivalries, and leave your mark on a world shaped by its players.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#community">EXPLORE IRONVALE <span aria-hidden="true">↗</span></a>
+          <a class="button-secondary" href="#about">DISCOVER THE WORLD</a>
+        </div>
+        <p class="hero-note"><b>IRONVALE SMP</b> &nbsp;·&nbsp; A player-driven Lifesteal experience</p>
+      </div>
+    </section>
+
+    <div class="quickbar" aria-label="Server overview">
+      <div class="wrap quick-grid">
+        <div class="quick-item"><div class="quick-icon">✧</div><div><div class="quick-label">The season</div><div class="quick-value">Season 01</div></div></div>
+        <div class="quick-item"><div class="quick-icon">♡</div><div><div class="quick-label">Game mode</div><div class="quick-value">Lifesteal Survival</div></div></div>
+        <div class="quick-item"><div class="quick-icon">⌁</div><div><div class="quick-label">The experience</div><div class="quick-value">Player-driven world</div></div></div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">More than survival</div><h2>Make your mark.</h2></div>
+          <p class="section-desc">Every player has a story. Every decision can change the world. This is where your Ironvale journey takes shape.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">♡</div><h3>Every heart counts</h3><p>Survive, take risks, and protect what makes you stronger.</p></article>
+          <article class="feature"><div class="feature-icon">⚔</div><h3>Bounty board</h3><p>Track active bounties and see which names are worth watching.</p></article>
+          <article class="feature"><div class="feature-icon">♜</div><h3>Teams & alliances</h3><p>Find your people, build a base, and decide who you can trust.</p></article>
+          <article class="feature"><div class="feature-icon">✦</div><h3>Server events</h3><p>Keep up with community events, announcements, and world news.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Inside the valley</div><h2>A world with a story.</h2></div>
+          <p class="section-desc">Ironvale is built around its community. The rivalries, alliances, and moments that matter come from the players.</p>
+        </div>
+        <div class="world-grid">
+          <div class="world-panel">
+            <div class="world-visual">
+              <svg viewBox="0 0 700 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#51446d"/><stop offset="1" stop-color="#201d2c"/></linearGradient></defs>
+                <rect width="700" height="300" fill="url(#wsky)"/><circle cx="525" cy="78" r="43" fill="#e1d9f5" opacity=".75"/>
+                <path d="M0 200 110 90 205 192 315 70 430 190 545 100 700 205V300H0Z" fill="#39324a"/>
+                <path d="m260 125 55-55 57 62-43-16-18 17-21-15-15 13z" fill="#ded9e9" opacity=".7"/>
+                <path d="M0 228 140 160 260 240 390 155 510 235 630 160 700 220V300H0Z" fill="#211e2d"/>
+                <path d="M0 270 130 220 220 265 355 205 470 265 590 215 700 260V300H0Z" fill="#15141d"/>
+                <g fill="#111117"><path d="M90 245v-64l20-27 20 27v64zM118 207l-36 19 12-33 24-22 24 22 12 33zM550 265v-73l24-34 24 34v73zM578 214l-40 22 14-36 26-26 26 26 14 36z"/></g>
+              </svg>
+              <div class="visual-caption"><span>WELCOME TO</span><strong>The Ironvale World</strong></div>
+            </div>
+            <div class="world-copy"><h3>Not just another server.</h3><p>Start from the beginning, make a name for yourself, and help create the stories everyone will remember. The world grows with the people in it.</p></div>
+          </div>
+          <div class="info-stack">
+            <div class="info-card"><div class="info-symbol">♧</div><div><h3>Heart leaderboard</h3><p>See who's thriving and who has become the strongest in the valley.</p></div></div>
+            <div class="info-card"><div class="info-symbol">⚑</div><div><h3>Active bounties</h3><p>Keep an eye on targets, rewards, and unfinished business.</p></div></div>
+            <div class="info-card"><div class="info-symbol">◷</div><div><h3>World updates</h3><p>Important announcements and upcoming events in one place.</p></div></div>
+            <div class="info-card"><div class="info-symbol">⌖</div><div><h3>Player activity</h3><p>Follow the rivalries, alliances, and milestones that shape the season.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="community" id="community">
+      <div class="wrap">
+        <div class="community-box">
+          <div class="community-copy"><div class="section-kicker">Your next chapter</div><h2>Be part of the story.</h2><p>Join the Ironvale community for server announcements, important updates, and everything happening beyond the walls of the valley.</p></div>
+          <div class="community-action"><a class="button-primary" href="https://discord.gg/REPLACE_WITH_YOUR_INVITE" target="_blank" rel="noopener">JOIN THE DISCORD ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><div class="footer-brand">IRONVALE SMP</div><div>Season 01 · Build your legacy.</div><div>Not affiliated with Mojang or Microsoft.</div></div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
